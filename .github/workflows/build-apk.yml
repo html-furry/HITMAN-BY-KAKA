@@ -14,8 +14,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: gradle assembleDebug
+      - run: unzip -o BayangSenyap.zip -d proyek
+      - run: gradle -p proyek assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: BayangSenyap-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: BayangSenyap-APK-baru
+          path: proyek/app/build/outputs/apk/debug/app-debug.apk
